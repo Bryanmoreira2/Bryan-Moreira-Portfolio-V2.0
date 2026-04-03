@@ -1,0 +1,310 @@
+/* ─── HeroSection.module.css ─── */
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  /* grid-bg */
+  background-image:
+    linear-gradient(hsl(24 100% 50% / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(24 100% 50% / 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* scanline overlay */
+.section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(24 100% 50% / 0.015) 2px,
+    hsl(24 100% 50% / 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Scan line animation ─── */
+.scanOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scanLine {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background-color: hsl(24 100% 50% / 0.2);
+  animation: scan 8s linear infinite;
+}
+
+@keyframes scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ─── Container ─── */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ─── Left column ─── */
+.badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid hsl(24 100% 50% / 0.3);
+  border-radius: var(--radius);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--primary);
+  letter-spacing: 0.15em;
+}
+
+.heading {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+}
+
+.nameWhite {
+  display: block;
+  color: var(--foreground);
+}
+
+.nameOrange {
+  display: block;
+  color: var(--primary);
+  text-shadow:
+    0 0 10px hsl(24 100% 50% / 0.6),
+    0 0 30px hsl(24 100% 50% / 0.3);
+}
+
+.subtitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.subtitleLine {
+  height: 1px;
+  background-color: var(--primary);
+  /* width is controlled via framer-motion inline style */
+}
+
+.subtitle {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--primary);
+}
+
+.bio {
+  color: var(--muted-foreground);
+  max-width: 28rem;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.ctaButton:hover {
+  box-shadow: 0 0 20px hsl(24 100% 50% / 0.4);
+}
+
+.version {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* ─── Right column — avatar ─── */
+.avatarWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .avatarWrapper {
+    justify-content: flex-end;
+  }
+}
+
+.avatarInner {
+  position: relative;
+}
+
+.avatarFrame {
+  width: 16rem;
+  height: 18rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--card);
+
+  /* neon-glow */
+  box-shadow:
+    0 0 10px hsl(24 100% 50% / 0.3),
+    0 0 30px hsl(24 100% 50% / 0.1),
+    inset 0 0 10px hsl(24 100% 50% / 0.05);
+  border: 1px solid hsl(24 100% 50% / 0.4);
+}
+
+@media (min-width: 768px) {
+  .avatarFrame {
+    width: 18rem;
+    height: 20rem;
+  }
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarId {
+  position: absolute;
+  bottom: -0.75rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* corner decorations */
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-color: var(--primary);
+  border-style: solid;
+}
+
+.cornerTL { top: -0.25rem;    left: -0.25rem;  border-width: 1px 0 0 1px; }
+.cornerTR { top: -0.25rem;    right: -0.25rem; border-width: 1px 1px 0 0; }
+.cornerBL { bottom: -0.25rem; left: -0.25rem;  border-width: 0 0 1px 1px; }
+.cornerBR { bottom: -0.25rem; right: -0.25rem; border-width: 0 1px 1px 0; }
+
+/* ─── Scroll indicator ─── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: hsl(24 100% 50% / 0.5);
+}
+
+/* ─── Status Bar Carousel ─── */
+.statusBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--border);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.statusTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 12s linear infinite;
+}
+
+.statusTrack:hover {
+  animation-play-state: paused;
+}
+
+.statusInner {
+  display: flex;
+  gap: 2.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  color: var(--muted-foreground);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  /* duplicado para loop contínuo */
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+/* no seu CSS Module */
+.linkedinBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid hsl(187 100% 45% / 0.4);
+  border-radius: var(--radius);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  color: hsl(187, 100%, 45%);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.linkedinBtn:hover {
+  background-color: hsl(187 100% 45% / 0.1);
+  box-shadow: 0 0 20px hsl(187 100% 45% / 0.3);
+}

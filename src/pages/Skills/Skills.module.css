@@ -1,0 +1,173 @@
+/* ─── Skills.module.css ─── */
+
+.section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  letter-spacing: 0.15em;
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+
+.heading {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 4rem;
+}
+
+/* ─── Card (compartilhado entre carousel e grid) ─── */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  cursor: default;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: hsl(24 100% 50% / 0.5);
+  box-shadow: 0 0 20px hsl(24 100% 50% / 0.2);
+}
+
+.card:hover .cardIcon svg {
+  filter: drop-shadow(0 0 6px hsl(24 100% 50% / 0.5));
+  transition: filter 0.2s ease;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════
+   DESKTOP — carrossel infinito
+   ══════════════════════════════════════ */
+.carouselWrapper {
+  display: none; /* escondido no mobile */
+  overflow: hidden;
+  /* fade nas bordas */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+@media (min-width: 640px) {
+  .carouselWrapper {
+    display: block;
+  }
+}
+
+.carouselTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+.carouselTrack:hover {
+  animation-play-state: paused;
+}
+
+.carouselInner {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem;
+  flex-shrink: 0;
+}
+
+.carouselInner .card {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ══════════════════════════════════════
+   MOBILE — grid normal
+   ══════════════════════════════════════ */
+.mobileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .mobileGrid {
+    display: none; /* some no desktop */
+  }
+}
+
+/* esconde cards além do limite no mobile */
+.mobileGrid .card[data-hidden='true'] {
+  display: none;
+}
+
+/* ─── Ver mais button ─── */
+.verMais {
+  display: flex;
+  margin: 1.5rem auto 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  background: none;
+  border: 1px solid hsl(24 100% 50% / 0.4);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.verMais:hover {
+  background-color: hsl(24 100% 50% / 0.1);
+}
+
+@media (min-width: 640px) {
+  .verMais {
+    display: none;
+  }
+}
